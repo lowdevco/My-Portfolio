@@ -1,11 +1,11 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { SiGithub } from "react-icons/si";
 import { FiArrowUpRight } from "react-icons/fi";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 export default function ProjectList({ projects, headingLevel: H = "h3" }) {
   const ref = useRef(null);
-  const n = projects.length;
+  const [active, setActive] = useState(0);
 
   const { contextSafe } = useGSAP(
     () => {
@@ -28,15 +28,17 @@ export default function ProjectList({ projects, headingLevel: H = "h3" }) {
   );
 
   const show = contextSafe((i) => {
+    setActive(i);
     gsap.to("[data-preview]", { scale: 1, autoAlpha: 1, duration: 0.5, ease: "expo.out", overwrite: "auto" });
-    gsap.to("[data-strip]", { yPercent: (-100 * i) / n, duration: 0.8, ease: "expo.out" });
   });
   const hide = contextSafe(() => gsap.to("[data-preview]", { scale: 0.6, autoAlpha: 0, duration: 0.4, ease: "power3", overwrite: "auto" }));
 
   return (
     <div ref={ref} className="relative" onPointerLeave={hide}>
       <ul className="border-b border-line [&:hover>li]:opacity-35 [&>li:hover]:!opacity-100">
-        {projects.map((p, i) => (
+        {projects.map((p, i) => {
+          const primaryHref = p.link || p.github;
+          return (
           <li
             key={p.title}
             onPointerEnter={() => show(i)}
@@ -52,20 +54,24 @@ export default function ProjectList({ projects, headingLevel: H = "h3" }) {
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="col-span-10 aspect-video w-full rounded-xl border border-line object-cover md:hidden"
+                className="col-span-10 h-auto w-full rounded-xl border border-line md:hidden"
               />
 
               <div className="col-span-12 col-start-3 md:col-span-6 md:col-start-auto">
                 <H className="text-[clamp(2rem,4.6vw,4.25rem)] font-semibold leading-none tracking-[-0.045em] transition-transform duration-700 ease-[var(--ease-expo)] md:group-hover:translate-x-4">
-                  <a
-                    href={p.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-accent focus-visible:after:rounded-lg"
-                  >
-                    {p.title}
-                    <span className="sr-only"> — live demo</span>
-                  </a>
+                  {primaryHref ? (
+                    <a
+                      href={primaryHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-accent focus-visible:after:rounded-lg"
+                    >
+                      {p.title}
+                      <span className="sr-only"> — {p.link ? "live demo" : "source code"}</span>
+                    </a>
+                  ) : (
+                    p.title
+                  )}
                 </H>
                 <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted line-clamp-2">{p.description}</p>
               </div>
@@ -74,42 +80,53 @@ export default function ProjectList({ projects, headingLevel: H = "h3" }) {
                 {p.tags.join(" / ")}
               </p>
 
-              <div
-                onPointerEnter={hide}
-                onPointerLeave={() => show(i)}
-                className="relative z-30 col-span-12 col-start-3 flex gap-2 md:col-span-2 md:col-start-auto md:justify-end"
-              >
-                <a
-                  href={p.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View ${p.title} source code on GitHub`}
-                  className="btn btn-ghost size-11 bg-bg px-0"
+              {(p.github || p.link) && (
+                <div
+                  onPointerEnter={hide}
+                  onPointerLeave={() => show(i)}
+                  className="relative z-30 col-span-12 col-start-3 flex gap-2 md:col-span-2 md:col-start-auto md:justify-end"
                 >
-                  <SiGithub aria-hidden="true" />
-                </a>
-                <span
-                  className="btn btn-ghost size-11 bg-bg px-0 transition-transform duration-500 group-hover:rotate-45 group-hover:border-accent group-hover:bg-accent group-hover:text-bg"
-                  aria-hidden="true"
-                >
-                  <FiArrowUpRight />
-                </span>
-              </div>
+                  {p.github && (
+                    <a
+                      href={p.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${p.title} source code on GitHub`}
+                      className="btn btn-ghost size-11 bg-bg px-0"
+                    >
+                      <SiGithub aria-hidden="true" />
+                    </a>
+                  )}
+                  {p.link && (
+                    <span
+                      className="btn btn-ghost size-11 bg-bg px-0 transition-transform duration-500 group-hover:rotate-45 group-hover:border-accent group-hover:bg-accent group-hover:text-bg"
+                      aria-hidden="true"
+                    >
+                      <FiArrowUpRight />
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
           </li>
-        ))}
+          );
+        })}
       </ul>
 
       <div
         data-preview
         aria-hidden="true"
-        className="pointer-events-none invisible absolute left-0 top-0 z-20 hidden aspect-[4/3] w-[26rem] overflow-hidden rounded-xl border border-line shadow-2xl md:block"
+        className="pointer-events-none invisible absolute left-0 top-0 z-20 hidden w-[26rem] overflow-hidden rounded-xl border border-line bg-bg shadow-2xl md:block"
       >
-        <div data-strip>
-          {projects.map((p) => (
-            <img key={p.title} src={p.image} alt="" className="aspect-[4/3] w-full object-cover" loading="lazy" />
-          ))}
-        </div>
+        {projects.map((p, i) => (
+          <img
+            key={p.title}
+            src={p.image}
+            alt=""
+            className={i === active ? "block h-auto w-full" : "hidden"}
+            loading="lazy"
+          />
+        ))}
       </div>
     </div>
   );

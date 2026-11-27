@@ -149,7 +149,7 @@ const COMMANDS = {
         {projects.map((p, i) => (
           <p key={p.title} className="flex flex-wrap gap-x-4">
             <M>{String(i + 1).padStart(2, "0")}</M>
-            <Ext href={p.link}>{p.title}</Ext>
+            <Ext href={p.link || p.github}>{p.title}</Ext>
             <M>{p.tags.join(" / ")}</M>
           </p>
         ))}
@@ -165,7 +165,9 @@ const COMMANDS = {
     run: ([q]) => {
       const p = findProject(q);
       if (!p) return <Err>open: no project "{q ?? ""}". Try 'projects'.</Err>;
-      openUrl(p.link);
+      const url = p.link || p.github;
+      if (!url) return <Err>open: no link available for "{p.title}".</Err>;
+      openUrl(url);
       return <p>Opening {p.title} ↗</p>;
     },
   },
@@ -175,6 +177,7 @@ const COMMANDS = {
     run: ([q]) => {
       const p = findProject(q);
       if (!p) return <Err>code: no project "{q ?? ""}". Try 'projects'.</Err>;
+      if (!p.github) return <Err>code: no repository available for "{p.title}".</Err>;
       openUrl(p.github);
       return <p>Opening {p.title} on GitHub ↗</p>;
     },
