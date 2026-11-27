@@ -3,6 +3,7 @@ import MovieBox from "../assets/image/project/movie-box.webp";
 import weather from "../assets/image/project/weather.webp";
 import orgado from "../assets/image/project/orgado.webp";
 import xeflow from "../assets/image/project/xeflow.webp";
+import eclat from "../assets/image/project/eclat.webp";
 import resoniq from "../assets/image/project/resoniq.webp";
 import dailydish from "../assets/image/project/dailydish.webp";
 import retail from "../assets/image/project/800retail.webp";
