@@ -14,8 +14,8 @@ function NotFound() {
           404<span className="text-accent">.</span>
         </h1>
         <pre data-reveal className="mt-10 overflow-x-auto font-mono text-sm text-muted">
-          <span className="text-accent">~$</span> cd {pathname}
-          {"\n"}bash: cd: {pathname}: No such file or directory
+          <span className="text-accent">~$</span> cd <span suppressHydrationWarning>{pathname}</span>
+          {"\n"}bash: cd: <span suppressHydrationWarning>{pathname}</span>: No such file or directory
         </pre>
         <div data-reveal className="mt-10">
           <Link to="/" className="btn btn-primary">

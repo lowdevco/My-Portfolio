@@ -5,25 +5,27 @@ import ProfileCard from "@/components/ProfileCard";
 import Magnetic from "@/components/Magnetic";
 import LocalTime from "@/components/LocalTime";
 import { gsap, SplitText, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { PRELOADER_SECONDS } from "@/components/Preloader";
 import { useSmoothScroll } from "@/lib/scroll";
 import resumeFile from "@/assets/Resume/Resume.pdf";
 
 const TAGLINE =
   "I build fast, scalable web apps with React, Django & Python — from database schema to the last pixel.";
 
-function Intro({ delay = 0.2 }) {
+function Intro({ delay }) {
   const scroll = useSmoothScroll();
   const ref = useRef(null);
 
   useGSAP(
     () => {
       gsap.matchMedia().add(MOTION_OK, () => {
+        const startDelay = delay ?? (!sessionStorage.getItem("booted") ? PRELOADER_SECONDS : 0.2);
         const name = SplitText.create("[data-hero-name]", { type: "words,chars", mask: "chars" });
         const typed = ref.current.querySelector("[data-typed]");
         gsap.set(typed, { textContent: "" });
 
         gsap
-          .timeline({ delay })
+          .timeline({ delay: startDelay })
           .from(name.chars, { yPercent: 120, duration: 1.4, ease: "expo.out", stagger: 0.04 })
           .from("[data-hero-fade]", { autoAlpha: 0, y: 24, duration: 1, ease: "expo.out", stagger: 0.08 }, "-=1.1")
           .from("[data-code-line]", { autoAlpha: 0, x: -12, duration: 0.5, stagger: 0.05, ease: "power3.out" }, "-=0.8")

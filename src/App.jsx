@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import AllProjects from "./pages/AllProjects";
 import NotFound from "./pages/NotFound";
@@ -8,7 +8,7 @@ import SEOUpdater from "./components/SEOUpdater";
 
 function App() {
   return (
-    <Router>
+    <>
       <ScrollToTop />
       <SEOUpdater />
       <Routes>
@@ -17,7 +17,7 @@ function App() {
         <Route path="/terminal" element={<Terminal />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-    </Router>
+    </>
   );
 }
 

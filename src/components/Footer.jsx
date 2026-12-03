@@ -93,7 +93,7 @@ function Footer() {
       </p>
 
       <div className="wrap flex flex-col gap-2 border-t border-line py-6 font-mono text-[11px] text-muted sm:flex-row sm:justify-between">
-        <span>© {new Date().getFullYear()} Muhammad Irfan — Full Stack Developer</span>
+        <span suppressHydrationWarning>© {new Date().getFullYear()} Muhammad Irfan — Full Stack Developer</span>
         <span>
           Built with <span className="text-accent">React</span> + <span className="text-accent">GSAP</span>
         </span>

@@ -14,6 +14,7 @@ import waves from "../assets/image/project/waves.webp";
 import wa from "../assets/image/project/whatsapp-commune.webp";
 import xenai from "../assets/image/project/xen-ai.webp";
 import xenon from "../assets/image/project/xenon-studio.webp";
+import faijas from "../assets/image/project/faijas-portfolio.webp";
 
 
 // HOW TO SELECT FEATURED PROJECTS FOR THE HOME PAGE:
@@ -27,7 +28,7 @@ export const projects = [
   {
     title: "Orgado E-Commerce",
     description:
-      "A modern, responsive e-commerce frontend for organic farm produce. Built with React, Vite, and Bootstrap, featuring a dynamic shopping cart, wishlist, and mobile-friendly navigation.",
+      "A modern, responsive e-commerce frontend for organic farm produce. Built with React, Vite, and Tailwind, featuring a dynamic shopping cart, wishlist, and mobile-friendly navigation.",
     tags: ["React", "JavaScript", "Tailwind CSS"],
     github: "https://github.com/lowdevco/Orgado",
     link: "https://orgado-zeta.vercel.app/",
@@ -190,5 +191,14 @@ export const projects = [
     github: "https://github.com/lowdevco/Clip-Forge",
     link: "https://www.agensi.io/skills/clip-forge",
     image: claude,
+  },
+    {
+    title: "AI Creator Portfolio",
+    description:
+      "A portfolio website for an AI content creator Faijas P, showcasing AI-generated videos, visuals, creative projects, and the tools and workflows behind them.",
+    tags: ["React", "Tailwind"],
+    // github: "https://github.com/lowdevco/Clip-Forge",
+    link: "https://faijas.vercel.app",
+    image: faijas,
   },
 ];

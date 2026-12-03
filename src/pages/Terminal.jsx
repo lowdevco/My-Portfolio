@@ -1,4 +1,4 @@
-import React, { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import React, { Fragment, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "@/components/Layout";
 import SectionHead from "@/components/SectionHead";
@@ -332,7 +332,12 @@ function Prompt({ children }) {
   );
 }
 
-function Welcome({ when }) {
+const subscribeNoop = () => () => {};
+let loginTimestamp = null;
+const getLoginTime = () => (loginTimestamp ??= fmtDate.format(new Date()));
+
+function Welcome() {
+  const when = useSyncExternalStore(subscribeNoop, getLoginTime, () => "—");
   return (
     <div>
       <p>
@@ -608,7 +613,7 @@ function Terminal() {
   const [value, setValue] = useState("");
   const [history, setHistory] = useState([]);
   const [mode, setMode] = useState(null);
-  const [entries, setEntries] = useState(() => [{ id: 0, out: <Welcome when={fmtDate.format(new Date())} /> }]);
+  const [entries, setEntries] = useState(() => [{ id: 0, out: <Welcome /> }]);
 
   const push = useCallback((entry) => setEntries((e) => [...e, { id: nextId.current++, ...entry }]), []);
   const focus = useCallback(() => input.current?.focus({ preventScroll: true }), []);

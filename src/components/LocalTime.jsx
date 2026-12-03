@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 const fmt = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Kolkata",
@@ -7,11 +7,14 @@ const fmt = new Intl.DateTimeFormat("en-GB", {
   hourCycle: "h23",
 });
 
+const subscribe = (cb) => {
+  const id = setInterval(cb, 15000);
+  return () => clearInterval(id);
+};
+const getSnapshot = () => fmt.format(new Date());
+const getServerSnapshot = () => "--:--";
+
 export default function LocalTime() {
-  const [now, setNow] = useState(() => fmt.format(new Date()));
-  useEffect(() => {
-    const id = setInterval(() => setNow(fmt.format(new Date())), 15000);
-    return () => clearInterval(id);
-  }, []);
+  const now = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   return <time>{now} IST</time>;
 }

@@ -1,23 +1,41 @@
 # Muhammad Irfan
 
-> Full Stack Developer based in Kerala, India.
+> Python full stack developer in Kerala, India. Builds business web apps with Django and React (billing, project management, real-time, AI media tools), client websites with CMS dashboards, and Claude Code skills. GitHub: lowdevco.
 
-I am Muhammad Irfan, a passionate Full Stack Developer specializing in building high-performance, user-centric web applications.
+Muhammad Irfan works as a Python Full Stack Developer at Xeventure IT Solutions (since July 2026), after a full stack development internship there (May–July 2026). His backend work is mostly Django (REST APIs, WebSockets, Celery/Redis, Playwright automation) and his frontend work is React with Tailwind CSS. Every project below links to its source code, and most also link to a live deployment.
 
-## Technical Skills
+## Skills
 
-- Frontend: React, JavaScript, Tailwind CSS, Bootstrap, jQuery
-- Backend & Database: Python, Django, Node.js, MySQL, SQLite
-- Developer Tools: Git, VS Code, Postman, Figma
+- Frontend: React, JavaScript, Vite, Tailwind CSS, Bootstrap, jQuery
+- Backend: Python, Django, Django REST Framework, Node.js, WebSockets, Celery, Redis
+- Databases: MySQL, SQLite
+- Tools: Git, VS Code, Postman, Figma, Playwright
 
-## Professional Experience
+## Projects
 
-- Python Full Stack Developer at Xeventure IT Solutions (July 2026 - Present)
-- Full Stack Development Intern at Xeventure IT Solutions (May 2026 - July 2026)
+- [Orbit](https://orbit-8bib.onrender.com/): Project management app for organizing projects and tasks, with a dashboard interface. Django, React, Tailwind. [Source](https://github.com/lowdevco/Orbit)
+- [ResoniQ](https://resoniq-music.vercel.app/): Collaborative music app where several people listen to the same music together in real time. Django, React, WebSockets. [Source](https://github.com/lowdevco/ResoniQ)
+- [Xeflow](https://xeflow.vercel.app/): Billing app for client invoicing, with tax calculation, payment status tracking and print-ready PDF invoices. Django REST API, React, SQL, Tailwind. [Source](https://github.com/lowdevco/XeFlow)
+- [Xenon Studio](https://github.com/lowdevco/Xenon-Studio): AI media generation platform that puts several video and image models behind one interface, using their official APIs. Django, Celery, Redis, Tailwind.
+- [Orgado E-Commerce](https://orgado-zeta.vercel.app/): E-commerce frontend for organic farm produce, with cart, wishlist and mobile navigation. React, Vite, Tailwind. [Source](https://github.com/lowdevco/Orgado)
+- [Movie Box](https://movie-box-kappa-sand.vercel.app/): Movie search app using the OMDb API. React, Vite. [Source](https://github.com/lowdevco/Movie-Box)
+- [800 Retail](https://800retail.com/): Corporate site for a global retail solutions company (retail design, fixtures, LED lighting, manufacturing), with a CMS. Client project. Django. [Source](https://github.com/lowdevco/800-Retail)
+- [Waves Laundry](https://waveslaundry.ae/): Laundry and dry-cleaning site with online booking and an admin dashboard for services, enquiries, blog and media. Client project. Django, Tailwind. [Source](https://github.com/lowdevco/Waves)
+- [ClipForge](https://www.agensi.io/skills/clip-forge): Claude Code skill that finds the best moments in long videos and turns them into edited vertical clips for Shorts, Reels and TikTok. [Source](https://github.com/lowdevco/Clip-Forge)
+- [Effects](https://www.agensi.io/skills/effects): Claude Code skill that adds 51 visual effects with face tracking to talking-head videos. [Source](https://github.com/lowdevco/Video-editing-effects)
+- [Claude SEO](https://www.agensi.io/skills/seo-skill): Claude Code skill that audits websites for SEO issues and turns them into fixes. [Source](https://github.com/lowdevco/claude-seo)
+- [WhatsApp Commune](https://github.com/lowdevco/Whatsapp-Commune): Automates WhatsApp Web through Playwright browser automation. Django, React, Playwright.
+- [Mesh Link](https://mesh-link.onrender.com/): Peer-to-peer file sharing between devices, installable as a PWA. HTML, JavaScript. [Source](https://github.com/lowdevco/Mesh-Link)
+- [Faijas P – AI Creator Portfolio](https://faijas.vercel.app): Portfolio for an AI content creator, showing his videos, visuals and workflows. Client project. React, Tailwind.
+- [Xen AI Media](https://xenaimedia.vercel.app/): Earlier website for an AI creative agency (AI video, social content, branding). Client project. HTML, CSS. [Source](https://github.com/lowdevco/Xen-Ai-Media)
+- [Skies](https://lowdevco.github.io/Skies/): Weather app with live forecast data and a glassmorphic UI. HTML, Tailwind, JavaScript. [Source](https://github.com/lowdevco/Skies)
+- [Pro MYC](https://lowdevco.github.io/Pro-myc/): Landing page for a vegan mycoprotein food-tech brand. HTML, Bootstrap. [Source](https://github.com/lowdevco/Pro-myc)
+- [Daily Dish](https://lowdevco.github.io/Daily-Dish/): Recipe browsing site with search and category and cuisine filters. HTML, Bootstrap. [Source](https://github.com/lowdevco/Daily-Dish)
+- [Eclat Cafe](https://lowdevco.github.io/Eclat-Cafe/): Cafe website with an interactive menu. HTML, Bootstrap. [Source](https://github.com/lowdevco/Eclat-Cafe)
 
-## Contact & Links
+## Contact
 
-- [Portfolio](https://lowdevco.vercel.app/): Main portfolio website.
-- [GitHub](https://github.com/lowdevco): Open source projects and code.
-- [LinkedIn](https://www.linkedin.com/in/muhammadirfank/): Professional network.
-- [Email](mailto:muhammadirfank2007@gmail.com): Contact directly via email.
+- [Portfolio](https://lowdevco.vercel.app/): Main portfolio website
+- [GitHub](https://github.com/lowdevco): All source code
+- [LinkedIn](https://www.linkedin.com/in/muhammadirfank/): Professional profile
+- [Email](mailto:muhammadirfank2007@gmail.com): Direct contact

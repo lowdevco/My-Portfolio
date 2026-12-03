@@ -98,12 +98,20 @@ export default function ProjectList({ projects, headingLevel: H = "h3" }) {
                     </a>
                   )}
                   {p.link && (
+                    <a
+                      href={p.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${p.title} project`}
+                      className="btn btn-ghost size-11 bg-bg px-0"
+                    >
                     <span
                       className="btn btn-ghost size-11 bg-bg px-0 transition-transform duration-500 group-hover:rotate-45 group-hover:border-accent group-hover:bg-accent group-hover:text-bg"
                       aria-hidden="true"
                     >
                       <FiArrowUpRight />
                     </span>
+                  </a>
                   )}
                 </div>
               )}

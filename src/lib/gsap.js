@@ -8,7 +8,8 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(useGSAP, ScrollTrigger, ScrollSmoother, SplitText, ScrambleTextPlugin);
 
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
-export const prefersMotion = () => window.matchMedia(MOTION_OK).matches;
+export const prefersMotion = () =>
+  typeof window !== "undefined" && window.matchMedia(MOTION_OK).matches;
 
 export const scramble = (el, text) =>
   prefersMotion() &&
