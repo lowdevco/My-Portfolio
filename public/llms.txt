@@ -32,6 +32,7 @@ Muhammad Irfan works as a Python Full Stack Developer at Xeventure IT Solutions 
 - [Pro MYC](https://lowdevco.github.io/Pro-myc/): Landing page for a vegan mycoprotein food-tech brand. HTML, Bootstrap. [Source](https://github.com/lowdevco/Pro-myc)
 - [Daily Dish](https://lowdevco.github.io/Daily-Dish/): Recipe browsing site with search and category and cuisine filters. HTML, Bootstrap. [Source](https://github.com/lowdevco/Daily-Dish)
 - [Eclat Cafe](https://lowdevco.github.io/Eclat-Cafe/): Cafe website with an interactive menu. HTML, Bootstrap. [Source](https://github.com/lowdevco/Eclat-Cafe)
+- [System-operator](https://github.com/lowdevco/System-Operator/): Hybrid task routing enables AI to seamlessly interact with and control Windows machines, intelligently navigating and executing tasks across local and cloud environments [source](https://github.com/lowdevco/System-Operator/)
 
 ## Contact
 

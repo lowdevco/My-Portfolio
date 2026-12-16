@@ -15,6 +15,7 @@ import wa from "../assets/image/project/whatsapp-commune.webp";
 import xenai from "../assets/image/project/xen-ai.webp";
 import xenon from "../assets/image/project/xenon-studio.webp";
 import faijas from "../assets/image/project/faijas-portfolio.webp";
+import system from "../assets/image/project/system.webp";
 
 
 // HOW TO SELECT FEATURED PROJECTS FOR THE HOME PAGE:
@@ -200,5 +201,14 @@ export const projects = [
     // github: "https://github.com/lowdevco/Clip-Forge",
     link: "https://faijas.vercel.app",
     image: faijas,
+  },
+      {
+    title: "System-Operator",
+    description:
+      "Hybrid task routing enables AI to seamlessly interact with and control Windows machines, intelligently navigating and executing tasks across local and cloud environments",
+    tags: ["Ai Plugin"],
+    github: "https://github.com/lowdevco/System-Operator",
+    // link: "https://faijas.vercel.app",
+    image: system,
   },
 ];
